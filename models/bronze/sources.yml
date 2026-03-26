@@ -73,3 +73,17 @@ sources:
             tests:
               - unique
               - not_null
+      
+      # Categories
+      - name: categories
+        description: Product category data
+        columns: 
+          - name: category_id
+            description: Unique category identifier
+            tests:
+              - unique
+              - not_null
+          - name: category_name
+            description: Name of the product category
+            tests:
+              - not_null

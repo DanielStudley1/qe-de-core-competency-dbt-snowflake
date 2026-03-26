@@ -88,3 +88,15 @@ models:
                   'influencer',
                   'other',
                 ]
+
+  - name: stg_categories
+    description: Cleaned and standardized product category data
+    columns:
+      - name: category_id
+        tests: [unique, not_null]
+      - name: category_name
+        tests: [not_null]
+      - name: department
+        tests: [not_null]
+      - name: created_at
+        tests: [not_null]

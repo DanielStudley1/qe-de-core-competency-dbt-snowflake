@@ -38,6 +38,18 @@ models:
           - accepted_values:
               values: ['never_ordered', 'active', 'at_risk', 'churned']
 
+  - name: dim_categories
+    description: Product category dimension table
+    columns:
+      - name: category_id
+        tests: [unique, not_null]
+      - name: category_name
+        tests: [not_null]
+      - name: department
+        tests: [not_null]
+      - name: created_at
+        tests: [not_null]
+
   - name: fct_orders
     description: Orders fact table with denormalized customer info
     columns:
@@ -65,8 +77,30 @@ models:
 
   - name: rpt_customer_metrics
     description: Customer analytics report by segment, tier, and channel
+
+  - name: rpt_sales_by_category
+    description: Sales report aggregated by product category
     columns:
+      - name: category_id
+        description: Unique category identifier
+        tests: [not_null]
+      - name: category_name
+        description: Name of the product category
+        tests: [not_null]
+      - name: department
+        description: Department for the category
+        tests: [not_null]
+      - name: total_orders
+        description: Total number of distinct orders for the category
+        tests: [not_null]
+      - name: total_units_sold
+        description: Total units sold in the category
+        tests: [not_null]
+      - name: total_revenue
+        description: Total revenue for the category
+        tests: [not_null]
       - name: customer_count
+        description: Number of unique customers for the category
         tests: [not_null]
 
   - name: rpt_product_performance
