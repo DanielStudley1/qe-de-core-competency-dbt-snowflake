@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: dim_exhibitor
+    config:
+      meta:
+        data_contract:
+          owner: "Data Engineering Team"
+          freshness: "Daily"
+          sla: "Data available by 8am day of show"
+          pii: ["contact_email", "contact_phone"]
+          masking_policy: "mask_email, mask_phone"
+          notes: "Contact info is masked except for admin roles."
+    description: "Dimension table for exhibitors (participants) in cavy shows. Contains demographic and contact information."
+    columns:
+      - name: exhibitor_id
+        description: "Surrogate key for exhibitor."
+        tests:
+          - unique
+          - not_null
+      - name: name
+        description: "Exhibitor's full name."
+        tests:
+          - not_null
+      - name: county
+        description: "County of residence."
+      - name: age
+        description: "Age of exhibitor at time of show."
+      - name: grade
+        description: "School grade."
+      - name: club
+        description: "4H club or organization."
+      - name: contact_email
+        description: "Contact email address. Masked for non-admins."
+      - name: contact_phone
+        description: "Contact phone number. Masked for non-admins."

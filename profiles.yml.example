@@ -20,7 +20,7 @@ dbt_learning_sandbox:
       account: SLALOM-SNOWFLAKE_ILABS_QECATALYST
       
       # Your Snowflake username (your Slalom email)
-      user: YOUR_EMAIL@SLALOM.COM
+      user: daniel.studley@slalom.com
       
       # Your password (use SSO or set up key-pair auth for better security)
       authenticator: externalbrowser  # This enables SSO login
@@ -29,8 +29,8 @@ dbt_learning_sandbox:
       role: PUBLIC
       
       # Database and warehouse
-      # Use your existing SALES_DATABASE_<INITIALS> database
-      database: SALES_DATABASE_XX  # Replace XX with your initials (e.g., SALES_DATABASE_GLS)
+      # Use your existing SALES_DATABASE_DPS database
+      database: SALES_DATABASE_DPS  # Replace XX with your initials (e.g., SALES_DATABASE_GLS)
       warehouse: SALES_LOAD
       schema: RAW
       
@@ -46,10 +46,10 @@ dbt_learning_sandbox:
     dev:
       type: snowflake
       account: SLALOM-SNOWFLAKE_ILABS_QECATALYST
-      user: GUNNAR.SORENSEN@SLALOM.COM
+      user: DANIEL.STUDLEY@SLALOM.COM
       authenticator: externalbrowser
       role: PUBLIC
-      database: SALES_DATABASE_GLS
+      database: SALES_DATABASE_DPS
       warehouse: SALES_LOAD
       schema: RAW
       threads: 4

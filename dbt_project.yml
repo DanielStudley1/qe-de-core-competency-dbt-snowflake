@@ -26,9 +26,12 @@ clean-targets:
 
 models:
   snowcommerce_analytics:
+    ddl_cavy_show_schema:
+      +enabled: false
+
     # Bronze: Raw data sources (defined in sources.yml, no models here)
-    bronze:
-      +schema: raw
+    # bronze:
+    #   +schema: raw
 
     # Silver: Cleaned staging models (stg_*)
     silver:
@@ -44,3 +47,58 @@ models:
 seeds:
   snowcommerce_analytics:
     +schema: raw # Seeds go to raw schema (Bronze layer)
+    +column_types:
+      Timestamp: varchar
+      Email: varchar
+      ExhibitorName: varchar
+      County: varchar
+      Age: varchar
+      Grade: varchar
+      Club: varchar
+      ShowmanshipLevel: varchar
+      ContactEmail: varchar
+      ContactPhone: varchar
+      CostumeContest: varchar
+      ShowmanshipOnly: varchar
+      Cavy1_Tag: varchar
+      Cavy1_Breed: varchar
+      Cavy1_Sex: varchar
+      Cavy1_Variety: varchar
+      Cavy1_Age: varchar
+      Cavy1_BreedID: varchar
+      Cavy1_AddAnother: varchar
+      Cavy2_Tag: varchar
+      Cavy2_Breed: varchar
+      Cavy2_Sex: varchar
+      Cavy2_Variety: varchar
+      Cavy2_Age: varchar
+      Cavy2_BreedID: varchar
+      Cavy2_AddAnother: varchar
+      Cavy3_Tag: varchar
+      Cavy3_Breed: varchar
+      Cavy3_Sex: varchar
+      Cavy3_Variety: varchar
+      Cavy3_Age: varchar
+      Cavy3_BreedID: varchar
+      Cavy3_AddAnother: varchar
+      Cavy4_Tag: varchar
+      Cavy4_Breed: varchar
+      Cavy4_Sex: varchar
+      Cavy4_Variety: varchar
+      Cavy4_Age: varchar
+      Cavy4_BreedID: varchar
+      Cavy4_AddAnother: varchar
+      Cavy5_Tag: varchar
+      Cavy5_Breed: varchar
+      Cavy5_Sex: varchar
+      Cavy5_Variety: varchar
+      Cavy5_Age: varchar
+      Cavy5_BreedID: varchar
+      Cavy5_AddAnother: varchar
+      Cavy6_Tag: varchar
+      Cavy6_Breed: varchar
+      Cavy6_Sex: varchar
+      Cavy6_Variety: varchar
+      Cavy6_Age: varchar
+      Cavy6_BreedID: varchar
+      Cavy6_AddAnother: varchar

@@ -1,124 +1,113 @@
 version: 2
 
-# ============================================================================
-# GOLD LAYER - BUSINESS-READY MODELS
-# ============================================================================
-# Tests and documentation for dimensions, facts, and reports
-# ============================================================================
-
 models:
-  - name: dim_customers
-    description: Customer dimension with aggregated metrics and segmentation
+  - name: dim_show
+    description: Business-ready show dimension
     columns:
-      - name: customer_id
+      - name: show_id
         tests: [unique, not_null]
-      - name: email
-        tests: [unique, not_null]
-      - name: customer_segment
-        description: Based on purchase frequency
-        tests:
-          - accepted_values:
-              values:
-                [
-                  'never_purchased',
-                  'one_time',
-                  'occasional',
-                  'regular',
-                  'champion',
-                ]
-      - name: value_tier
-        description: Based on lifetime revenue
-        tests:
-          - accepted_values:
-              values:
-                ['no_value', 'low_value', 'medium_value', 'high_value', 'vip']
-      - name: activity_status
-        description: Based on recency of orders
-        tests:
-          - accepted_values:
-              values: ['never_ordered', 'active', 'at_risk', 'churned']
-
-  - name: dim_categories
-    description: Product category dimension table
+      - name: name
+        tests: [not_null]
+  - name: dim_cavy
+    description: Business-ready cavy dimension
     columns:
-      - name: category_id
+      - name: cavy_id
         tests: [unique, not_null]
-      - name: category_name
+      - name: tag
         tests: [not_null]
-      - name: department
-        tests: [not_null]
-      - name: created_at
-        tests: [not_null]
-
-  - name: fct_orders
-    description: Orders fact table with denormalized customer info
+  - name: fct_exhibitor_show
+    description: Fact table for exhibitor participation in shows
     columns:
-      - name: order_id
+      - name: exhibitor_show_id
         tests: [unique, not_null]
-      - name: customer_id
+      - name: exhibitor_id
         tests:
           - not_null
           - relationships:
-              arguments:
-                to: ref('dim_customers')
-                field: customer_id
-
-  - name: fct_order_items
-    description: Order line items fact table with product and profit data
+              to: ref('dim_exhibitor')
+              field: exhibitor_id
+      - name: show_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_show')
+              field: show_id
+  - name: fct_exhibitor_show_cavy
+    description: Fact table for cavy participation in exhibitor shows
     columns:
-      - name: order_item_id
+      - name: exhibitor_show_cavy_id
         tests: [unique, not_null]
-      - name: order_id
-        tests: [not_null]
-      - name: product_id
-        tests: [not_null]
-      - name: customer_id
-        tests: [not_null]
-
-  - name: rpt_customer_metrics
-    description: Customer analytics report by segment, tier, and channel
-
-  - name: rpt_sales_by_category
-    description: Sales report aggregated by product category
+      - name: exhibitor_show_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fct_exhibitor_show')
+              field: exhibitor_show_id
+      - name: cavy_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cavy')
+              field: cavy_id
+  - name: fct_showmanship_result
+    description: Fact table for showmanship results
     columns:
-      - name: category_id
-        description: Unique category identifier
-        tests: [not_null]
-      - name: category_name
-        description: Name of the product category
-        tests: [not_null]
-      - name: department
-        description: Department for the category
-        tests: [not_null]
-      - name: total_orders
-        description: Total number of distinct orders for the category
-        tests: [not_null]
-      - name: total_units_sold
-        description: Total units sold in the category
-        tests: [not_null]
-      - name: total_revenue
-        description: Total revenue for the category
-        tests: [not_null]
-      - name: customer_count
-        description: Number of unique customers for the category
-        tests: [not_null]
-
-  - name: rpt_product_performance
-    description: Product sales and profit analysis report
-    columns:
-      - name: product_id
+      - name: showmanship_result_id
         tests: [unique, not_null]
-      - name: performance_tier
+      - name: exhibitor_show_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fct_exhibitor_show')
+              field: exhibitor_show_id
+  - name: rpt_exhibitor_participation
+    description: Report summarizing exhibitor participation by show
+    columns:
+      - name: show_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_show')
+              field: show_id
+      - name: num_exhibitors
+        tests: [not_null]
+      - name: num_cavies
+        tests: [not_null]
+  - name: rpt_cavy_awards
+    description: Report listing cavies and their awards by show
+    columns:
+      - name: show_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_show')
+              field: show_id
+      - name: cavy_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cavy')
+              field: cavy_id
+      - name: award
+        tests: [not_null]
+        description: Award should not be null for awarded cavies
+      - name: division
         tests:
           - accepted_values:
-              values:
-                [
-                  'top_performer',
-                  'strong_performer',
-                  'moderate_performer',
-                  'low_performer',
-                ]
-      - name: margin_tier
+              values: ['junior', 'senior', 'open']
+        description: Division must be a valid value
+  - name: rpt_show_summary
+    description: Report summarizing shows, exhibitors, cavies, and awards
+    columns:
+      - name: show_id
         tests:
-          - accepted_values:
-              values: ['high_margin', 'medium_margin', 'low_margin']
+          - not_null
+          - relationships:
+              to: ref('dim_show')
+              field: show_id
+      - name: num_exhibitors
+        tests: [not_null]
+      - name: num_cavies
+        tests: [not_null]
+      - name: num_awards
+        tests: [not_null]
